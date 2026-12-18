@@ -18,8 +18,6 @@ def key() -> str:
 def main(path: str) -> None:
     mine = key()
     found = departures(mine)
-    if not found:
-        sys.exit(f"no departures (key of {len(mine)} characters): is HARBOUR_KEY or harbour.key missing or wrong?")
     with open(path, "w", newline="") as file:
         csv.writer(file).writerows([("time", "pier"), *found])
     print(f"asked with a key of {len(mine)} characters, got {len(found)} departures")
